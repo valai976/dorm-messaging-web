@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<p><a href="/">&larr; Back to <%= dorm.name %></a></p>
+
+<article>
+    <p><strong><%= message.authorUsername %></strong> &middot;
+        <time datetime="<%= message.postedAt.toISOString() %>"><%= formatTimestamp(message.postedAt) %></time></p>
+    <p style="white-space:pre-wrap"><%= message.content %></p>
+</article>
+<hr>
+
+<h2>Replies (<%= replies.length %>)</h2>
+<% if (replies.length === 0) { %>
+    <p>No replies yet.</p>
+<% } %>
+<% replies.forEach((reply) => { %>
+    <div style="margin-left:2em">
+        <p><strong><%= reply.authorUsername %></strong> &middot;
+            <time datetime="<%= reply.postedAt.toISOString() %>"><%= formatTimestamp(reply.postedAt) %></time></p>
+        <p style="white-space:pre-wrap"><%= reply.content %></p>
+    </div>
+<% }) %>
+
+<form method="post" action="/messages/<%= message.id %>/replies">
+    <p>
+        <label for="content">Your reply</label><br>
+        <textarea id="content" name="content" rows="3" cols="60" required><%= draft %></textarea>
+    </p>
+    <button type="submit">Post reply</button>
+</form>
+<%- include('partials/footer') %>
