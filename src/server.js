@@ -9,12 +9,16 @@ const { createApp } = require('./app');
 const { resolvePort, resolveDataFolder, resolveSessionSecret } = require('./config');
 const { JsonFileStore } = require('./model/json-file-store');
 const { AccountService } = require('./model/account-service');
+const { DormSelectionService } = require('./model/dorm-selection-service');
 
 const projectRoot = path.join(__dirname, '..');
 const dataFolder = resolveDataFolder(process.env, projectRoot);
 const accountService = new AccountService(new JsonFileStore(path.join(dataFolder, 'accounts.json')));
 
-const app = createApp({ accountService, sessionSecret: resolveSessionSecret(process.env) });
+const dormSelectionService = new DormSelectionService(
+    new JsonFileStore(path.join(dataFolder, 'dorm-selections.json')));
+
+const app = createApp({ accountService, dormSelectionService, sessionSecret: resolveSessionSecret(process.env) });
 const port = resolvePort(process.env);
 app.listen(port, () => {
     console.log(`Dorm Messaging running at http://localhost:${port}`);
