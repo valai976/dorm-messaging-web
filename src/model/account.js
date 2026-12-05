@@ -1,7 +1,7 @@
 /**
  * A resident's account (ported from Account.java in Project 1).
  *
- * 
+ * AI assistance: initial version written with Claude (Anthropic), reviewed by the author.
  */
 
 const { PasswordCredential } = require('./password-credential');

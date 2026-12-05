@@ -2,6 +2,7 @@
  * The set of registered accounts, with registration and login
  * (ported from AccountRegistry.java and LoginService.java in Project 1).
  *
+ * AI assistance: initial version written with Claude (Anthropic), reviewed by the author.
  */
 
 const { Account } = require('./account');

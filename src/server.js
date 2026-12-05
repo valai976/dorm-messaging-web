@@ -1,13 +1,21 @@
 /**
- * Entry point: starts the web server on the configured port.
+ * Entry point: loads saved data, builds the app and starts the web server.
  *
  * AI assistance: initial version written with Claude (Anthropic), reviewed by the author.
  */
 
+const path = require('node:path');
 const { createApp } = require('./app');
-const { resolvePort } = require('./config');
+const { resolvePort, resolveDataFolder, resolveSessionSecret } = require('./config');
+const { JsonFileStore } = require('./model/json-file-store');
+const { AccountService } = require('./model/account-service');
 
+const projectRoot = path.join(__dirname, '..');
+const dataFolder = resolveDataFolder(process.env, projectRoot);
+const accountService = new AccountService(new JsonFileStore(path.join(dataFolder, 'accounts.json')));
+
+const app = createApp({ accountService, sessionSecret: resolveSessionSecret(process.env) });
 const port = resolvePort(process.env);
-createApp().listen(port, () => {
+app.listen(port, () => {
     console.log(`Dorm Messaging running at http://localhost:${port}`);
 });
