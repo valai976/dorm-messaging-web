@@ -1,0 +1,20 @@
+{
+  "name": "dorm-messaging-web",
+  "version": "0.1.0",
+  "description": "Web version of the Dorm Messaging App: dorm residents post messages and replies in their dorm community.",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "build": "node scripts/check-syntax.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
+  }
+}
