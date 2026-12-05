@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<form method="post" action="/register">
+    <p>
+        <label for="username">Username</label><br>
+        <input id="username" name="username" value="<%= username %>" required autofocus>
+    </p>
+    <p>
+        <label for="password">Password</label><br>
+        <input id="password" name="password" type="password" required>
+    </p>
+    <p>
+        <label for="passwordConfirmation">Confirm password</label><br>
+        <input id="passwordConfirmation" name="passwordConfirmation" type="password" required>
+    </p>
+    <button type="submit">Create account</button>
+</form>
+<p>Already have an account? <a href="/login">Log in</a></p>
+<%- include('partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<p>Posting as <strong><%= currentUsername %></strong> in <strong><%= dorm.name %></strong>.
+    <a href="/dorms">Change dorm</a></p>
+
+<form method="post" action="/messages">
+    <p>
+        <label for="content">New message</label><br>
+        <textarea id="content" name="content" rows="3" cols="60" required><%= draft %></textarea>
+    </p>
+    <button type="submit">Post message</button>
+</form>
+<hr>
+
+<% if (messages.length === 0) { %>
+    <p>No messages in <%= dorm.name %> yet. Be the first to post!</p>
+<% } %>
+<% messages.forEach(({ message, replyCount }) => { %>
+    <article>
+        <p><strong><%= message.authorUsername %></strong> &middot;
+            <time datetime="<%= message.postedAt.toISOString() %>"><%= formatTimestamp(message.postedAt) %></time></p>
+        <p style="white-space:pre-wrap"><%= message.content %></p>
+        <p><a href="/messages/<%= message.id %>">
+            <%= replyCount === 1 ? '1 reply' : replyCount + ' replies' %> &middot; View or reply</a></p>
+    </article>
+    <hr>
+<% }) %>
+<%- include('partials/footer') %>

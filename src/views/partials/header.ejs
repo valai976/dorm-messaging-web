@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | Dorm Messaging</title>
+</head>
+<body>
+    <header>
+        <strong>Dorm Messaging</strong>
+        <% if (currentUsername) { %>
+            | Logged in as <%= currentUsername %>
+            <form method="post" action="/logout" style="display:inline">
+                <button type="submit">Log out</button>
+            </form>
+        <% } %>
+    </header>
+    <hr>
+    <main>
+        <h1><%= title %></h1>
+        <% if (typeof error !== 'undefined' && error) { %>
+            <p role="alert" style="color:#b00020"><%= error %></p>
+        <% } %>

@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<% if (selectedDorm) { %>
+    <p>You are in <strong><%= selectedDorm.name %></strong>. Pick another dorm to switch.</p>
+<% } else { %>
+    <p>Pick the dorm you live in to see its messages.</p>
+<% } %>
+<form method="post" action="/dorms">
+    <% dorms.forEach((dorm) => { %>
+        <p>
+            <input type="radio" id="<%= dorm.id %>" name="dormId" value="<%= dorm.id %>"
+                <%= selectedDorm && selectedDorm.id === dorm.id ? 'checked' : '' %> required>
+            <label for="<%= dorm.id %>"><%= dorm.name %></label>
+        </p>
+    <% }) %>
+    <button type="submit">Go to dorm</button>
+</form>
+<%- include('partials/footer') %>
