@@ -1,6 +1,7 @@
 /**
  * Saves and loads data as a JSON file (replaces LocalStorage.java from Project 1).
  *
+ * AI assistance: initial version written with Claude (Anthropic), reviewed by the author.
  */
 
 const fs = require('node:fs');

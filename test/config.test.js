@@ -46,3 +46,40 @@ describe('resolvePort', () => {
         assert.throws(() => resolvePort(undefined), /must be an object/);
     });
 });
+
+const path = require('node:path');
+const { resolveDataFolder, resolveSessionSecret } = require('../src/config');
+
+describe('resolveDataFolder', () => {
+    const projectRoot = path.resolve('project');
+
+    it('defaults to the data folder inside the project', () => {
+        assert.equal(resolveDataFolder({}, projectRoot), path.join(projectRoot, 'data'));
+        assert.equal(resolveDataFolder({ DATA_DIR: '  ' }, projectRoot), path.join(projectRoot, 'data'));
+    });
+
+    it('uses DATA_DIR as an absolute path when set', () => {
+        assert.equal(resolveDataFolder({ DATA_DIR: ' storage ' }, projectRoot), path.resolve('storage'));
+    });
+
+    it('rejects a missing environment', () => {
+        assert.throws(() => resolveDataFolder(null, projectRoot), /must be an object/);
+    });
+});
+
+describe('resolveSessionSecret', () => {
+    it('uses SESSION_SECRET when set', () => {
+        assert.equal(resolveSessionSecret({ SESSION_SECRET: 'abc' }), 'abc');
+    });
+
+    it('makes a different random secret each time when SESSION_SECRET is not set or blank', () => {
+        const first = resolveSessionSecret({});
+        const second = resolveSessionSecret({ SESSION_SECRET: ' ' });
+        assert.equal(first.length, 64);
+        assert.notEqual(first, second);
+    });
+
+    it('rejects a missing environment', () => {
+        assert.throws(() => resolveSessionSecret(undefined), /must be an object/);
+    });
+});
